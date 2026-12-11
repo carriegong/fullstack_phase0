@@ -1,0 +1,8 @@
+Command: /Users/carrie/.espressif/tools/python/v6.1/venv/bin/python /Users/carrie/.espressif/v6.1/esp-idf/tools/idf_monitor.py -p /dev/cu.usbmodem3101 -b 115200 --toolchain-prefix riscv32-esp-elf- --target esp32c3 --revision 3 --decode-panic backtrace /Users/carrie/Documents/phase0_fw/build/phase0.elf /Users/carrie/Documents/phase0_fw/build/bootloader/bootloader.elf -m '/Users/carrie/.espressif/tools/python/v6.1/venv/bin/python' '/Users/carrie/.espressif/v6.1/esp-idf/tools/idf.py'
+[0;33m--- esp-idf-monitor 1.9.0 on /dev/cu.usbmodem3101 115200[0m
+[0;33m--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H[0m
+[0m--- 0x4004c62e: [0;33muart_rx_readbuff[0m[0m in [0;32mROM[0m
+[0m--- 0x403cbf10: [0;33mesp_bootloader_get_description[0m[0m at [0;32m/Users/carrie/.espressif/v6.1/esp-idf/components/esp_bootloader_format/esp_bootloader_desc.c[0m[0m:[1;31m40[0m
+[0m--- 0x403ce710: [0;33mis_xmc_chip_strict[0m[0m at [0;32m/Users/carrie/.espressif/v6.1/esp-idf/components/bootloader_support/bootloader_flash/src/bootloader_flash.c[0m[0m:[1;31m911[0m
+[0m--- 0x403cbf1a: [0;33mcall_start_cpu0[0m[0m at [0;32m/Users/carrie/.espressif/v6.1/esp-idf/components/bootloader/subproject/main/bootloader_start.c[0m[0m:[1;31m27[0m
+[0m

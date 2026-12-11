@@ -8,6 +8,8 @@
 #include "mic.h"
 #include "battery.h"
 #include "esp_adc/adc_oneshot.h"
+#include "nvs_flash.h"
+#include "ble.h"
 
 adc_oneshot_unit_handle_t adc_handle;
 adc_cali_handle_t adc_cali_handle;
@@ -54,7 +56,22 @@ void adc_init(void)
 
 void app_main(void)
 {
+    esp_err_t ret = nvs_flash_init();
+
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES ||
+        ret == ESP_ERR_NVS_NEW_VERSION_FOUND)
+    {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ret = nvs_flash_init();
+    }
+
+    ESP_ERROR_CHECK(ret);
+
+    // battery and mic init
     adc_init();
+
+    // Start Bluetooth
+    ble_init();
 
     xTaskCreate(mic_task, "MIC", 2048, NULL, 5, NULL);
     xTaskCreate(battery_task, "BATTERY", 2048, NULL, 3, NULL);

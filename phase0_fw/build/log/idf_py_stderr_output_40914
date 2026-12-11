@@ -1,4 +1,0 @@
-Command: cmake -G Ninja -B /Users/carrie/Documents/phase0_fw/build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/Users/carrie/.espressif/tools/python/v6.1/venv/bin/python -DESP_PLATFORM=1 -DCCACHE_ENABLE=False /Users/carrie/Documents/phase0_fw
-NOTE: Kconfig parser version: 1
-NOTE: Kconfig defaults policy: use sdkconfig
-NOTE: Status: Finished successfully

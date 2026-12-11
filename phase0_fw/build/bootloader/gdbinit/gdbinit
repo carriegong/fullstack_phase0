@@ -1,0 +1,2 @@
+source /Users/carrie/Documents/phase0_fw/build/bootloader/gdbinit/symbols
+source /Users/carrie/Documents/phase0_fw/build/bootloader/gdbinit/connect

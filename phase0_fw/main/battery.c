@@ -152,7 +152,7 @@ void battery_task(void *pvParameters)
     while (1)
     {
         // Check charging status notification
-        if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(15000)) > 0)
+        if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(15 * MINUTE)) > 0)
         {
             int stat = gpio_get_level(GPIO_NUM_1);
 
@@ -182,27 +182,21 @@ void battery_task(void *pvParameters)
         else
         {
             // 90% previous reading, 10% new reading
-            filtered_battery_mv =
-                (filtered_battery_mv * 9 + battery_mv) / 10;
+            filtered_battery_mv = (filtered_battery_mv * 9 + battery_mv) / 10;
         }
 
         // Calculate percentage using filtered voltage
         int battery_percent =
             calculate_battery_percentage(filtered_battery_mv);
 
-        printf("Battery: %d mV | %d%%\n",
-               filtered_battery_mv,
-               battery_percent);
+        int stat = gpio_get_level(GPIO_NUM_1);
 
-            int stat = gpio_get_level(GPIO_NUM_1);
+        battery_update_t update = {
+            .voltage_mv = filtered_battery_mv,
+            .percentage = battery_percent,
+            .charging = (stat == 0) ? 1 : 0
+        };
 
-            if (stat == 0)
-            {
-                printf("Charging\n");
-            }
-            else
-            {
-                printf("Charging complete\n");
-            }
+        xQueueOverwrite(battery_queue, &update);
     }
 }

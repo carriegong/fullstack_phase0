@@ -14,6 +14,8 @@
 adc_oneshot_unit_handle_t adc_handle;
 adc_cali_handle_t adc_cali_handle;
 
+QueueHandle_t battery_queue = NULL;
+
 void adc_init(void)
 {
     adc_oneshot_unit_init_cfg_t init_config = {
@@ -67,6 +69,9 @@ void app_main(void)
 
     ESP_ERROR_CHECK(ret);
 
+    battery_queue = xQueueCreate(1, sizeof(battery_update_t));
+    ESP_ERROR_CHECK(battery_queue != NULL ? ESP_OK : ESP_ERR_NO_MEM);
+
     // battery and mic init
     adc_init();
 
@@ -75,4 +80,5 @@ void app_main(void)
 
     xTaskCreate(mic_task, "MIC", 2048, NULL, 5, NULL);
     xTaskCreate(battery_task, "BATTERY", 2048, NULL, 3, NULL);
+    xTaskCreate(ble_tx_task, "BLE", 2048, NULL, 4, NULL);
 }
